@@ -4,7 +4,7 @@ from contextlib import asynccontextmanager
 from database import create_db_and_tables, engine
 from fastapi.middleware.cors import CORSMiddleware
 
-from models import Users
+from models import Survey
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
@@ -32,49 +32,21 @@ app.add_middleware(
 
 @app.get("/")
 async def root():
-    return {"message": "Hello World"}
+    return {"message": "Hi Sir"}
 
 
-@app.get("/users/{id}")
+    
+@app.post("/survey")
+async def root(survey: Survey):
+    with Session(engine) as session:
+        session.add(survey)
+        session.commit()
+        session.refresh(survey)
+        return {"message": survey}
+    
+@app.get("/survey/{id}")
 async def read_employee(id):
     with Session(engine) as session:
         print(id,'--------------------------------------------------------------')
-        user = session.get(Users, id)
+        user = session.get(Survey, id)
         return {"message": user}
-    
-
-@app.post("/users")
-async def root(users  : Users):
-    with Session(engine) as session:
-        session.add(users)
-        session.commit()
-        session.refresh(users)
-        return {"message": users}
-    
-@app.post("/usersLogin")
-async def root(users  : Users):
-    with Session(engine) as session:
-
-
-        print()
-        statement = select(Users).where(Users.name == users.name).where(Users.password == users.password)
-        results = session.exec(statement)
-
-        # if(results)
-
-        # print('-----------------------------')
-        # print(Users.password , users.password)
-        # print('-----------------------------')
-
-        result = results.first()
-        print(result)
-
-        if (result == None):
-            return {"status":"failed"}
-
-
-        return {
-            "status":"success",
-            "data": result
-            }
-    

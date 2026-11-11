@@ -12,10 +12,8 @@
 		Full Name (eg. Nayve, Amiel)
 		<input id='name' type='text' placeholder='answer'>
 
-		Are you Sir Amiel?
-		<input name='sir' type='radio' value='sir_yes'> Yes
-		<input name='sir' type='radio' value='sir_no'> No
-
+		Are you Sir Amiel (Yes/No)?
+		<input id='sir' type='text' placeholder='answer'>
 
 		Course CITC Only (BSIT, BSCS, BSDS, BSTCM)
 		<input id='course' type='text' placeholder='answer'>	
@@ -26,22 +24,42 @@
 		Gender (Female/Male):
 		<input id='gender' type='text' placeholder='answer'>
 
+		Do you agree that the school uniform is mandatory? (Yes/No/Maybe): 
+		<input id='mandatory' type='text' placeholder='answer'>
+
+		Do you have the school uniform? (Yes/No) 
+		<input id='naay_uni' type='text' placeholder='answer'>
+
+		Would you agree to the use of wearing crocs to the campus? (Yes/No) 
+		<input id='crocs' type='text' placeholder='answer'>
+
+		How often do you buy iced coffee? (Never, Sometimes, Often, Always) 
+		<input id='coffee' type='text' placeholder='answer'>
+
+		Do you like ADBMS? (Yes/No) 
+		<input id='adbms' type='text' placeholder='answer'>
 
 
 
-		<button type="button" onclick="clickButton( document.getElementById('user').value ,document.getElementById('pass').value )">Click Me!</button>
+
+
+
+		<button type="button" onclick="clickButton( document.getElementById('name').value ,document.getElementById('sir').value,  document.getElementById('course').value,  document.getElementById('year').value,  document.getElementById('gender').value,  document.getElementById('mandatory').value,  document.getElementById('naay_uni').value,  document.getElementById('naay_uni').value, document.getElementById('crocs').value,  document.getElementById('adbms').value )">Submit</button>
 
 		<script>
 
-
-
-
-
-		const clickButton = (a,b) =>{
-
+		const clickButton = (a,b,c,d,e,f,g,h,i,j) => {
 			const postData = {
 				name:a,
-				password:b
+				sir:b,
+				course:c,
+				year:d,
+				gender:e,
+				mandatory: f,
+				naay_uni:g,
+				crocs: h,
+				coffee: i,
+				adbms: j
 			};
 
 			const data = {
@@ -54,7 +72,7 @@
 	
 			async function fetchData() {
 				try {
-					const response = await fetch('http://127.0.0.1:8000/usersLogin',data);
+					const response = await fetch('http://127.0.0.1:8000/survey',data);
 					console.log(response)
 					if (response.data.status =='success') {
 						document.location.href = 'profile.html.html';
